@@ -1,0 +1,17 @@
+{
+  "name": "no-mires-atras",
+  "version": "1.0.0",
+  "description": "Prototipo de terror 3D en primera persona, para un jugador. Explora la instalación, recupera el fusible, restablece la energía, encuentra la tarjeta ECO y vuelve con el archivo original.",
+  "main": "game.js",
+  "scripts": {
+    "start": "python3 -m http.server 5173 --bind 0.0.0.0",
+    "test": "node --check game.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

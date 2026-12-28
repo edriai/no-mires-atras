@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a09" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080a09'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%23c65a49'/%3E%3C/svg%3E" />
+    <meta name="description" content="No mires atrás: una experiencia de terror en primera persona." />
+    <title>NO MIRES ATRÁS — Proyecto ECO</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="scene" aria-label="Vista del juego"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <section id="title-screen" class="screen">
+        <div class="title-card">
+          <p class="eyebrow"><span class="status-dot"></span> BLACKWOOD · 2039</p>
+          <h1>NO MIRES<br /><em>ATRÁS</em></h1>
+          <p class="tagline">Puedes esconderte de un monstruo.<br />¿Pero de alguien que sabe exactamente cómo suenas?</p>
+          <button id="start-button" class="primary-button">ENTRAR A LA INSTALACIÓN <span>↗</span></button>
+          <p class="microcopy">EXPERIENCIA PARA UN JUGADOR · CON AUDÍFONOS</p>
+        </div>
+        <div class="corner-note">PROYECTO ECO <span>·</span> ARCHIVO 001</div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="modal-card">
+          <p class="eyebrow">SEÑAL INTERRUMPIDA</p>
+          <h2>¿TE QUEDAS<br /><em>QUIETO?</em></h2>
+          <button id="resume-button" class="primary-button">VOLVER A LA INSTALACIÓN <span>↗</span></button>
+          <p class="microcopy">Pulsa ESC para continuar</p>
+        </div>
+      </section>
+
+      <section id="ending-screen" class="screen hidden">
+        <div class="modal-card">
+          <p class="eyebrow">REGISTRO RECUPERADO · SUJETO 001</p>
+          <h2 id="ending-title">NO ESTÁS<br /><em>SOLO.</em></h2>
+          <p id="ending-copy" class="ending-copy"></p>
+          <button id="restart-button" class="primary-button">VOLVER A ENTRAR <span>↗</span></button>
+        </div>
+      </section>
+
+      <div id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-top">
+          <div class="chapter-mark"><span class="hud-kicker">BLACKWOOD · 2039</span><strong>CAPÍTULO 01 <i>/</i> LA INSTALACIÓN</strong></div>
+          <div id="power-status" class="power-status"><span class="power-light"></span><span>SIN ENERGÍA</span></div>
+        </div>
+        <div class="objective-panel">
+          <span class="hud-kicker">OBJETIVO ACTUAL</span>
+          <p id="objective-text">Encuentra el fusible de repuesto.</p>
+        </div>
+        <div class="bottom-left">
+          <div class="flashlight-indicator"><span class="flash-icon">◉</span><div><span class="hud-kicker">LINTERNA</span><strong id="flash-status">ENCENDIDA</strong></div><kbd>F</kbd></div>
+          <div id="inventory" class="inventory"><span class="hud-kicker">INVENTARIO</span><span id="inventory-items">VACÍO</span></div>
+        </div>
+        <div id="crosshair" class="crosshair"><span></span></div>
+        <div id="interact-prompt" class="interact-prompt hidden"><kbd>E</kbd><span id="interact-label">INTERACTUAR</span></div>
+        <div id="subtitle" class="subtitle hidden"></div>
+        <div id="threat-warning" class="threat-warning hidden">NO LE DES LA ESPALDA</div>
+        <div id="sanity-vignette" class="sanity-vignette"></div>
+        <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVER <span>·</span> <kbd>SHIFT</kbd> CORRER <span>·</span> <kbd>E</kbd> USAR</div>
+      </div>
+
+      <div id="loading-error" class="loading-error hidden">
+        <p class="eyebrow">NO HAY SEÑAL</p>
+        <p>La escena no pudo iniciarse. Comprueba tu conexión e inténtalo de nuevo.</p>
+      </div>
+    </main>
+  </body>
+</html>
